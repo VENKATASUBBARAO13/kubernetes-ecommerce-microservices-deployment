@@ -1,6 +1,4 @@
-# kubernetes-veeraops-ecommerce-microservices-app
-
-**Kubernetes Microservices Deployment on AWS**
+# Kubernetes E-Commerce Microservices Deployment
 
 ![AWS EKS](https://img.shields.io/badge/AWS-EKS-FF9900?style=flat-square)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
