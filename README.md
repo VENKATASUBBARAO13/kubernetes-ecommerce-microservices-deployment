@@ -27,6 +27,10 @@ This README provides end-to-end steps for installing **eksctl**, **kubectl**, **
 
 ![Workflow Diagram](p2.png)
 
+## Deployment Screenshots
+
+[View project screenshots](docs/screenshots/README.md) — infrastructure provisioning, EKS, RDS, CI/CD, Argo CD, storefront, Grafana and Kibana.
+
 ## Prerequisites
 
 - AWS Account with appropriate IAM permissions
