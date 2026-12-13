@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/VENKATASUBBARAO13/kubernetes-veeraops-ecommerce-microservices-app.git
+    repoURL: https://github.com/VENKATASUBBARAO13/kubernetes-ecommerce-microservices-deployment.git
     path: frontend/appliances
     targetRevision: main
   destination:
