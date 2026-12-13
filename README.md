@@ -26,25 +26,7 @@ This README provides end-to-end steps for installing **eksctl**, **kubectl**, **
 
 ### CI/CD & GitOps Workflow
 
-```mermaid
-flowchart LR
-    A["GitHub Actions · Manual dispatch"] --> B["Terraform validate / plan"]
-    B --> C["Terraform apply"]
-    C --> D["AWS infrastructure"]
-    E["GitHub Actions · App build"] --> F["Docker build"]
-    F --> G["Amazon ECR · Commit SHA tags"]
-    G --> H["Update deployment manifests"]
-    H --> I["GitHub · main"]
-    I --> J["Argo CD · Auto-sync"]
-    J --> K["Amazon EKS"]
-    D -. infrastructure .-> K
-    classDef infra fill:#f1e8ff,stroke:#8754c5,color:#3d205f
-    classDef ci fill:#e8f1ff,stroke:#3974c5,color:#132d52
-    classDef cd fill:#e5f7ed,stroke:#36936a,color:#164b35
-    class B,C,D infra
-    class A,E,F,G,H,I ci
-    class J,K cd
-```
+![CI/CD & GitOps Workflow](docs/architecture/cicd-gitops-workflow.png)
 
 ### Starter Application Screenshots
 
