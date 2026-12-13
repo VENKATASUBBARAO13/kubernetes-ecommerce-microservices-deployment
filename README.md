@@ -1,5 +1,22 @@
 # kubernetes-veeraops-ecommerce-microservices-app
-/
+
+**Kubernetes Microservices Deployment on AWS**
+
+![AWS EKS](https://img.shields.io/badge/AWS-EKS-FF9900?style=flat-square)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Argo CD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+
+A hands-on DevOps deployment of an e-commerce application on Amazon EKS, using Terraform for infrastructure, GitHub Actions for Docker builds and ECR publishing, Argo CD for GitOps delivery, Amazon RDS MySQL for data storage, and Prometheus, Grafana and the EFK stack for observability.
+
+**Implementation and deployment practice:** Venkata Subbarao.
+
+> **Before deploying:** This is a learning-lab configuration. Rotate exposed database and email credentials, supply secrets securely rather than committing them to Git, restrict network access, and update account-specific ECR image references, RDS endpoints and Terraform state settings. Review AWS costs before provisioning. The existing ingress-nginx instructions describe the original lab; use a maintained ingress solution for new deployments. Verify that every Argo CD Application references the intended repository, especially the EFK Application.
+
 This README provides end-to-end steps for installing **eksctl**, **kubectl**, **Docker**, **Ingress-Nginx**, **MariaDB**, **ArgoCD**, and creating necessary namespaces and database tables
 
 ## 📸 Architecture & Workflow Diagrams
@@ -90,7 +107,7 @@ mysql -h rds-endpoint -u admin -p < test.sql
 ```bash
 cd k8s-argocd/backend
 kubectl apply -f .
-# Wait for Load Balancer to be assigned
+# Check services after Argo CD synchronization
 kubectl get svc -n microservices
 ```
 ### Step 11: Deploy Frontend
@@ -113,7 +130,7 @@ cd ../../grafana-prometheous
 ### Step 14: Access the Application
 - Get the Ingress Load Balancer URL:
 ```bash
-kubectl get ingress -n google
+kubectl get ingress -n microservices
 ```
 - Access the application using the Ingress Load Balancer URL in your browser
 
@@ -135,7 +152,11 @@ kubectl get ingress -n google
 ## for rds 
 - sudo dnf install mariadb105-server -y
 - on backend dirictory run test.sql
-- mysql -h rds-endpoint -u admin -p<veerasir> < test.sql
+- mysql -h rds-endpoint -u admin -p < test.sql
 
 
 **Last Updated:** March 2026
+
+## Credits
+
+The starter application and baseline deployment instructions are from [CloudTechDevOps](https://github.com/CloudTechDevOps/kubernetes-veeraops-ecommerce-microservices-app). This repository documents my hands-on infrastructure deployment, configuration and validation. No upstream license was detected; permission is required for redistribution unless otherwise authorized.
