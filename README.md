@@ -20,61 +20,9 @@ A hands-on DevOps deployment of an e-commerce application on Amazon EKS, using T
 This README provides end-to-end steps for installing **eksctl**, **kubectl**, **Docker**, **Ingress-Nginx**, **MariaDB**, **ArgoCD**, and creating necessary namespaces and database tables
 
 ## 📸 Architecture & Workflow Diagrams
-
 ### AWS Architecture
 
-```mermaid
-flowchart TB
-    USER["Users"] --> LB["AWS Load Balancer"]
-    subgraph AWS["AWS Cloud — us-east-1"]
-        ECR["Amazon ECR"]
-        STATE["S3 · Terraform state"]
-        subgraph VPC["VPC · 10.0.0.0/16 · Two Availability Zones"]
-            subgraph PUB["Public subnets"]
-                CLIENT["EC2 · EKS client"]
-                NAT["NAT Gateway"]
-            end
-            subgraph PRIV["Private worker subnets"]
-                subgraph EKS["Amazon EKS · Managed node group"]
-                    IN["NGINX Ingress"]
-                    FRONT["19 frontend deployments"]
-                    BACK["Python backend · ClusterIP"]
-                    ARGO["Argo CD"]
-                    PROM["Prometheus"]
-                    GRAF["Grafana"]
-                    FB["Fluent Bit"]
-                    ES["Elasticsearch"]
-                    KIB["Kibana"]
-                    IN --> FRONT
-                    FRONT --> BACK
-                    ARGO -. sync .-> FRONT
-                    ARGO -. sync .-> BACK
-                    PROM --> GRAF
-                    FRONT -. logs .-> FB
-                    BACK -. logs .-> FB
-                    FB --> ES --> KIB
-                end
-                DB[("Amazon RDS MySQL")]
-            end
-        end
-    end
-    LB --> IN
-    BACK --> DB
-    CLIENT -. cluster administration .-> EKS
-    ECR -. container images .-> FRONT
-    ECR -. container images .-> BACK
-    PRIV -. outbound connectivity .-> NAT
-    classDef compute fill:#e8f1ff,stroke:#3974c5,color:#132d52
-    classDef data fill:#f1e8ff,stroke:#8754c5,color:#3d205f
-    classDef observe fill:#fff0df,stroke:#d58936,color:#613b14
-    classDef delivery fill:#e5f7ed,stroke:#36936a,color:#164b35
-    class FRONT,BACK,IN,CLIENT compute
-    class DB,STATE,ES data
-    class PROM,GRAF,FB,KIB observe
-    class ARGO,ECR delivery
-```
-
-Logical architecture based on the lab configuration. RDS runs outside the Kubernetes cluster; the diagram does not imply that database access or administrative interfaces are production-secured.
+![AWS Architecture](docs/architecture/architecture.png)
 
 ### CI/CD & GitOps Workflow
 
